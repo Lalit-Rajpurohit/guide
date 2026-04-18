@@ -1,0 +1,665 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PricingTable from '../../components/PricingTable.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Icon from '../../components/Icon.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
+import products from '../../data/products.json';
+
+const product = products.find(p => p.id === 'how-to-use-claude')!;
+const BASE = import.meta.env.BASE_URL;
+const coverImage = product.coverImage.startsWith('http')
+  ? product.coverImage
+  : `${BASE}${product.coverImage.replace(/^\//, '')}`;
+const isFree = product.priceFrom === 0;
+const heroCta = isFree ? 'GET IT FREE →' : `GET IT FOR $${product.priceFrom} →`;
+const ctaCopy = isFree ? 'GET THE GUIDE — FREE' : `GET THE GUIDE — $${product.priceFrom}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": product.title,
+  "description": product.shortDesc,
+  "image": `https://lalit-rajpurohit.github.io${BASE}${product.coverImage.replace(/^\//, '')}`,
+  "url": `https://lalit-rajpurohit.github.io${BASE}products/how-to-use-claude/`,
+  "brand": { "@type": "Person", "name": "Lalit Rajpurohit" },
+  "offers": product.tiers.map(t => ({
+    "@type": "Offer",
+    "name": t.name,
+    "price": t.price,
+    "priceCurrency": "USD",
+    "url": product.gumroadUrl,
+    "availability": "https://schema.org/InStock"
+  }))
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://lalit-rajpurohit.github.io${BASE}` },
+    { "@type": "ListItem", "position": 2, "name": "Products", "item": `https://lalit-rajpurohit.github.io${BASE}#products` },
+    { "@type": "ListItem", "position": 3, "name": product.title }
+  ]
+};
+
+const fundamentalsChapters = [
+  "Welcome to Claude",
+  "Interfaces — claude.ai, Desktop, Mobile, API, Claude Code",
+  "Anatomy of a Conversation — messages, tokens, context window",
+  "Prompting 101 — six properties of a good prompt",
+  "Advanced Prompting — XML, CoT, extended thinking, prefill",
+  "Working with Less Tokens — caching, Batch API, summarization",
+  "Artifacts, Projects, and Files",
+  "Claude for Writing",
+  "Claude for Analysis",
+  "Claude for Coding (in chat)",
+  "Claude for Learning",
+  "Verifying Output — catching hallucinations",
+  "Testing Prompts — evals, A/B, regression",
+  "Cost Optimization — the four levers",
+  "Safety, Limits, Refusals",
+  "Appendix A — Cheat Sheet",
+  "Appendix B — 15 Hands-On Labs",
+  "Appendix C — 50 Practice Questions"
+];
+
+const codeChapters = [
+  "Installing Claude Code and Your First Session",
+  "The REPL — modes, transcripts, shortcuts",
+  "Built-in Tools — Read, Edit, Write, Bash, Grep, Glob",
+  "Tasks, Plans, and Subagents",
+  "Slash Commands — built-in + writing your own",
+  "Hooks — lifecycle, matchers, real recipes",
+  "MCP — Model Context Protocol",
+  "The Agent SDK",
+  "Skills — packaged expertise",
+  "Context and Memory — CLAUDE.md hierarchy",
+  "Permissions and settings.json",
+  "IDE Integrations — VS Code, JetBrains",
+  "Real-World Workflows",
+  "Testing and Debugging Your Setup",
+  "Putting It All Together",
+  "Appendix A — Cheat Sheet",
+  "Appendix B — 10 Hands-On Labs",
+  "Appendix C — 50 Practice Questions"
+];
+---
+
+<BaseLayout
+  title={`${product.title} — Lalit Rajpurohit`}
+  description={product.shortDesc}
+  ogImage={coverImage}
+  jsonLd={jsonLd}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <!-- Hero -->
+  <section class="product-hero">
+    <div class="container">
+      <a href={BASE} class="back-link">← BACK TO HOME</a>
+      <div class="product-hero-grid">
+        <div class="product-hero-text">
+          <span class="tag">{product.subtitle.toUpperCase()}</span>
+          <h1 class="product-hero-title">{product.title}</h1>
+          <p class="product-hero-desc">{product.shortDesc}</p>
+          <div class="hero-actions">
+            <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gumroad">
+              {heroCta}
+            </a>
+            <a href="#pricing" class="btn btn-secondary">SEE WHAT'S INSIDE</a>
+          </div>
+          <div class="hero-tags">
+            {product.tags.map(t => <span class="chip">{t}</span>)}
+          </div>
+        </div>
+        <div class="product-hero-visual">
+          <div class="cover-frame">
+            <img src={coverImage} alt={product.title} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <DemoVideo
+    src={`${BASE}videos/how-to-use-claude-demo.mp4`}
+    poster={coverImage}
+    title="SEE BOTH GUIDES IN ACTION."
+    subtitle="A quick screen-record of the Fundamentals + Claude Code guides, the 50-prompt pack, the cheat sheet, and the code samples — before you download."
+    eyebrow="★ FREE PREVIEW"
+  />
+
+  <!-- Features -->
+  <section class="section-alt reveal" id="features">
+    <div class="container">
+      <SectionHeader
+        eyebrow="★ WHAT YOU GET"
+        title="TWO GUIDES.<br/><span class='accent underline'>200+</span> PAGES. FREE."
+        subtitle="Every concept comes with a diagram, a worked example, and a lab. Built from daily use — not a textbook rehash."
+        align="center"
+      />
+      <ul class="feature-grid">
+        {product.features.map((f, i) => {
+          const bgClasses = ['', 'card-green', 'card-pink', 'card-blue', '', 'card-green'];
+          const bg = bgClasses[i % bgClasses.length];
+          return (
+            <li class={`feature-card card ${bg}`}>
+              <span class="feature-icon-block">
+                <Icon name={product.featureIcons?.[i] || 'check'} size={24} strokeWidth={2.4} />
+              </span>
+              <div>
+                <span class="feature-num">№ {String(i + 1).padStart(2, '0')}</span>
+                <p>{f}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Two Guides -->
+  <section class="section reveal">
+    <div class="container">
+      <SectionHeader
+        eyebrow="◆ THE GUIDES"
+        title="FUNDAMENTALS <em>&amp;</em> POWER-USER<br/><span class='accent'>— TWO BOOKS.</span>"
+        subtitle="One for everyday Claude users, one for developers. Each one stands on its own. Together they cover Claude end-to-end."
+        align="center"
+      />
+
+      <div class="guides-stats">
+        <div class="stat-cell card-green"><strong>200+</strong><span>PAGES</span></div>
+        <div class="stat-cell card-pink"><strong>70+</strong><span>DIAGRAMS</span></div>
+        <div class="stat-cell card-blue"><strong>25</strong><span>LABS</span></div>
+        <div class="stat-cell"><strong>100</strong><span>QUESTIONS</span></div>
+      </div>
+
+      <div class="guides-grid">
+        <div class="guide-card">
+          <div class="guide-header fundamentals-header">
+            <div>
+              <span class="guide-eyebrow">PART 1</span>
+              <h3>CLAUDE FUNDAMENTALS</h3>
+            </div>
+            <span class="guide-pages">100+ PAGES</span>
+          </div>
+          <ol class="guide-chapters">
+            {fundamentalsChapters.map((c, i) => (
+              <li>
+                <span class="chapter-num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="guide-card">
+          <div class="guide-header code-header">
+            <div>
+              <span class="guide-eyebrow">PART 2</span>
+              <h3>CLAUDE CODE POWER-USER</h3>
+            </div>
+            <span class="guide-pages">120+ PAGES</span>
+          </div>
+          <ol class="guide-chapters">
+            {codeChapters.map((c, i) => (
+              <li>
+                <span class="chapter-num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section-alt reveal" id="pricing">
+    <div class="container">
+      <SectionHeader
+        eyebrow="◆ PRICING"
+        title="IT'S <span class='accent'>FREE.</span>"
+        subtitle="No email gate. No signup. Download everything, pay only if you want to tip."
+        align="center"
+      />
+      <PricingTable tiers={product.tiers} gumroadUrl={product.gumroadUrl} />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section reveal" id="faq">
+    <div class="container faq-container">
+      <SectionHeader
+        eyebrow="? FAQ"
+        title="QUESTIONS, <em>answered.</em>"
+        align="center"
+      />
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why is this free?</summary>
+          <div class="faq-body"><p>Two reasons. First, I learned Claude and Claude Code from scattered docs, forum posts, and trial-and-error — I wanted one tight guide that didn't exist yet. Second, distribution. If this lands with enough people, my paid guides find their audience too. On Gumroad you can optionally tip; that's genuinely appreciated, not expected.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What format are the files in?</summary>
+          <div class="faq-body"><p>Five files: Claude Fundamentals (PDF), Claude Code Power-User (PDF), the 50-prompt pack (PDF), the 2-page cheat sheet (PDF), and a ZIP of runnable code samples (Python API examples, hook snippets, custom slash commands, subagents, a skill folder, and a minimal MCP server).</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need a paid Claude account?</summary>
+          <div class="faq-body"><p>No. Most of Claude Fundamentals works on the free tier of claude.ai. Claude Code requires a Claude account with API access. The code samples that call the API need your API key.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is this for beginners or advanced users?</summary>
+          <div class="faq-body"><p>Both. Fundamentals starts from "what is Claude" and builds to prompt caching and evals. Claude Code Power-User assumes you can run a CLI; beyond that it starts at install and builds to composing hooks + subagents + MCP into real pipelines.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Will it stay up to date?</summary>
+          <div class="faq-body"><p>When Anthropic ships a meaningful change — new model, new Claude Code feature — I update the PDFs and Gumroad pushes the new version to everyone who downloaded it. No need to re-download manually.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I share this with my team or post it?</summary>
+          <div class="faq-body"><p>Yes, please. Forward the Gumroad link to teammates, post it, or tweet it. That's the best way to support it. Just don't rehost the PDFs — link back to Gumroad so I can see the reach.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-alt cta-section reveal">
+    <div class="container">
+      <div class="cta-block">
+        <h2 class="cta-title">READY TO<br/><span class="accent underline">MASTER CLAUDE</span>?</h2>
+        <p>200+ pages, 70+ diagrams, 25 labs, 100 practice questions. No cost.</p>
+        <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gumroad">
+          {ctaCopy}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .product-hero {
+    padding-top: calc(var(--nav-height) + 48px);
+    padding-bottom: 80px;
+    border-bottom: var(--border-thick) solid #000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    border: 2px solid #000;
+    padding: 6px 12px;
+    background: #fff;
+    box-shadow: 3px 3px 0 #000;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .back-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+    color: var(--color-accent);
+    background: #fff;
+  }
+
+  .product-hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .product-hero-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    margin: 20px 0;
+  }
+
+  .product-hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    font-weight: 500;
+    max-width: 540px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cover-frame {
+    padding: 16px;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-xl);
+    transform: rotate(-2deg);
+    transition: transform 0.3s;
+  }
+
+  .cover-frame:hover { transform: rotate(1deg); }
+
+  .cover-frame img {
+    width: 100%;
+    height: auto;
+    border: 2px solid #000;
+  }
+
+  /* Feature grid */
+  .feature-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .feature-icon-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: #000;
+    color: var(--color-bg);
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    flex-shrink: 0;
+  }
+
+  .feature-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .feature-card p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  /* Stats */
+  .guides-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 920px;
+    margin: 0 auto 40px;
+  }
+
+  .stat-cell {
+    padding: 20px 16px;
+    text-align: center;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .stat-cell:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hover);
+  }
+  .stat-cell.card-green { background: var(--accent-green); }
+  .stat-cell.card-pink { background: var(--accent-pink); }
+  .stat-cell.card-blue { background: var(--accent-blue); }
+
+  .stat-cell strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+
+  .stat-cell span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Guide grid */
+  .guides-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .guide-card {
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .guide-header {
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 3px solid #000;
+  }
+
+  .fundamentals-header { background: #CC785C; color: #fff; }
+  .code-header { background: #6B3E2E; color: #fff; }
+
+  .guide-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
+  }
+
+  .guide-header h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .guide-pages {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    background: #fff;
+    color: #000;
+    padding: 4px 10px;
+    border: 2px solid #000;
+    white-space: nowrap;
+  }
+
+  .guide-chapters {
+    list-style: none;
+    padding: 20px 24px;
+  }
+
+  .guide-chapters li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px dashed #000;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .guide-chapters li:last-child { border-bottom: none; }
+
+  .chapter-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    min-width: 2.2ch;
+  }
+
+  /* FAQ */
+  .faq-container { max-width: 820px; margin: 0 auto; }
+  .faq-list { display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .faq-item:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hover);
+  }
+  .faq-item[open] { background: var(--color-bg); }
+  .faq-item summary {
+    padding: 18px 22px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: "−"; color: var(--color-accent); }
+  .faq-body {
+    padding: 0 22px 18px;
+    border-top: 2px dashed #000;
+    padding-top: 16px;
+  }
+  .faq-body p { font-size: 0.95rem; line-height: 1.65; font-weight: 500; }
+
+  /* CTA */
+  .cta-section .container { max-width: 860px; }
+  .cta-block {
+    background: #000;
+    color: var(--color-bg);
+    border: 4px solid #000;
+    padding: 56px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    transform: rotate(-1deg);
+    transition: transform 0.3s;
+  }
+  .cta-block:hover { transform: rotate(0deg); }
+  .cta-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--color-bg);
+  }
+  .cta-title .accent { color: var(--color-accent); }
+  .cta-title .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 6px;
+    text-underline-offset: 6px;
+  }
+  .cta-block p {
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    font-weight: 500;
+    color: var(--color-bg);
+  }
+  .cta-block .btn-gumroad {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 6px 6px 0 var(--color-bg);
+  }
+  .cta-block .btn-gumroad:hover {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 9px 9px 0 var(--color-bg);
+  }
+
+  @media (max-width: 900px) {
+    .product-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .product-hero-visual { max-width: 420px; margin: 0 auto; width: 100%; order: -1; }
+    .guides-grid { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .guides-stats { grid-template-columns: repeat(2, 1fr); }
+    .cta-block { padding: 40px 24px; }
+    .product-hero { padding-top: calc(var(--nav-height) + 32px); padding-bottom: 48px; }
+    .cover-frame { padding: 10px; transform: none; }
+    .cover-frame:hover { transform: none; }
+    .hero-actions { gap: 10px; }
+    .hero-actions .btn { flex: 1 1 auto; min-width: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .product-hero-title { font-size: clamp(1.7rem, 8vw, 2.4rem); margin: 14px 0; }
+    .product-hero-desc { font-size: 1rem; margin-bottom: 20px; }
+    .feature-card { grid-template-columns: 44px 1fr; gap: 14px; padding: 18px; }
+    .feature-icon-block { width: 42px; height: 42px; }
+    .guide-header { padding: 16px 18px; flex-wrap: wrap; }
+    .guide-header h3 { font-size: 1.1rem; }
+    .guide-chapters { padding: 16px 18px; }
+    .guide-chapters li { font-size: 0.82rem; }
+    .cta-block { padding: 36px 20px; transform: none; }
+    .cta-block:hover { transform: none; }
+    .faq-item summary { padding: 16px 18px; font-size: 0.92rem; }
+    .faq-body { padding: 0 18px 16px; padding-top: 14px; }
+  }
+</style>

@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme demo — Lalit Rajpurohit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=VT323&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  /* Index bar (navigation between themes) */
+  .index {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #fff;
+  }
+  .index a {
+    padding: 6px 14px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .index a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  /* Each theme section */
+  .theme {
+    min-height: 100vh;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theme-header {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 999px;
+  }
+
+  .theme-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ===== 1 — NEOBRUTALIST ===== */
+  .t-bruta {
+    background: #fef250;
+    color: #000;
+    font-family: 'Archivo', sans-serif;
+  }
+
+  .t-bruta .theme-header {
+    background: #000;
+    color: #fef250;
+    border: 3px solid #000;
+  }
+
+  .t-bruta h1 {
+    font-family: 'Archivo Black', Impact, sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .t-bruta .tag {
+    display: inline-block;
+    background: #ff3b30;
+    color: #fff;
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 3px solid #000;
+    margin-bottom: 24px;
+    transform: rotate(-2deg);
+  }
+
+  .t-bruta .lead {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    max-width: 640px;
+    margin-bottom: 40px;
+    font-weight: 500;
+  }
+
+  .t-bruta .btn-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 72px;
+  }
+
+  .t-bruta .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: 3px solid #000;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .t-bruta .btn-p { background: #ff3b30; color: #fff; box-shadow: 6px 6px 0 #000; }
+  .t-bruta .btn-p:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 #000; }
+  .t-bruta .btn-s { background: #fff; color: #000; box-shadow: 6px 6px 0 #000; }
+  .t-bruta .btn-s:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 #000; }
+
+  .t-bruta .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .t-bruta .card {
+    background: #fff;
+    border: 3px solid #000;
+    padding: 24px;
+    box-shadow: 8px 8px 0 #000;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .t-bruta .card:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 #000; }
+  .t-bruta .card.accent { background: #00d9a0; }
+  .t-bruta .card.pink { background: #ff80bf; }
+  .t-bruta .card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .t-bruta .card p { font-size: 0.95rem; line-height: 1.45; }
+  .t-bruta .card .num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ===== 2 — HACKER TERMINAL ===== */
+  .t-hack {
+    background: #000;
+    color: #00ff41;
+    font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
+    position: relative;
+  }
+
+  .t-hack::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 65, 0.03) 0px,
+      rgba(0, 255, 65, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .t-hack::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .t-hack > * { position: relative; z-index: 2; }
+
+  .t-hack .theme-header {
+    background: #000;
+    color: #00ff41;
+    border: 1px solid #00ff41;
+  }
+
+  .t-hack .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 12px;
+    border: 1px solid #00ff41;
+    margin-bottom: 24px;
+    color: #00ff41;
+  }
+
+  .t-hack .tag::before { content: '[ '; }
+  .t-hack .tag::after { content: ' ]'; }
+
+  .t-hack h1 {
+    font-family: 'VT323', 'Share Tech Mono', monospace;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: #00ff41;
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+  }
+
+  .t-hack h1 .cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    background: #00ff41;
+    animation: blink 1s steps(2) infinite;
+    vertical-align: -0.15em;
+    margin-left: 4px;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .t-hack .lead {
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 640px;
+    margin-bottom: 40px;
+    color: rgba(0, 255, 65, 0.85);
+  }
+
+  .t-hack .lead::before { content: '$ '; opacity: 0.6; }
+
+  .t-hack .btn-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+
+  .t-hack .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    background: transparent;
+    color: #00ff41;
+    border: 1px solid #00ff41;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .t-hack .btn::before { content: '> '; }
+  .t-hack .btn-p { background: #00ff41; color: #000; }
+  .t-hack .btn-p:hover { box-shadow: 0 0 24px #00ff41; }
+  .t-hack .btn-s:hover { background: rgba(0, 255, 65, 0.12); box-shadow: 0 0 20px rgba(0, 255, 65, 0.5); }
+
+  .t-hack .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .t-hack .card {
+    background: rgba(0, 20, 5, 0.6);
+    border: 1px solid rgba(0, 255, 65, 0.4);
+    padding: 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .t-hack .card:hover { border-color: #00ff41; box-shadow: 0 0 20px rgba(0, 255, 65, 0.3); }
+  .t-hack .card h3 {
+    font-family: 'VT323', monospace;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #00ff41;
+  }
+  .t-hack .card h3::before { content: '// '; opacity: 0.5; }
+  .t-hack .card p { font-size: 0.9rem; color: rgba(0, 255, 65, 0.75); line-height: 1.5; }
+  .t-hack .card .num {
+    font-family: 'VT323', monospace;
+    font-size: 3.5rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 4px;
+    color: #00ff41;
+    text-shadow: 0 0 16px rgba(0, 255, 65, 0.5);
+  }
+
+  /* ===== 3 — SWISS MAXIMALIST ===== */
+  .t-swiss {
+    background: #fff;
+    color: #000;
+    font-family: 'Archivo', sans-serif;
+  }
+
+  .t-swiss .theme-header {
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+  }
+
+  .t-swiss .meta {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #000;
+    margin-bottom: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .t-swiss h1 {
+    font-family: 'Archivo Black', Impact, sans-serif;
+    font-size: clamp(3.5rem, 13vw, 12rem);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .t-swiss h1 .accent { color: #ff2850; }
+
+  .t-swiss .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #000;
+    margin-bottom: 48px;
+  }
+
+  .t-swiss .lead {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 440px;
+    margin-bottom: 24px;
+  }
+
+  .t-swiss .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .t-swiss .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 24px;
+    font-family: 'Archivo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 2px solid #000;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .t-swiss .btn-p { background: #ff2850; color: #fff; }
+  .t-swiss .btn-p:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 #000; }
+  .t-swiss .btn-s { background: #fff; color: #000; }
+  .t-swiss .btn-s:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 #000; }
+
+  .t-swiss .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid #000;
+  }
+  .t-swiss .stat-cell {
+    padding: 20px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+  }
+  .t-swiss .stat-cell:nth-child(2n) { border-right: none; }
+  .t-swiss .stat-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .t-swiss .stat-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 2.5rem;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .t-swiss .stat-num.accent { color: #ff2850; }
+  .t-swiss .stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  .t-swiss .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border: 1px solid #000;
+  }
+  .t-swiss .card {
+    padding: 28px;
+    border-right: 1px solid #000;
+  }
+  .t-swiss .card:last-child { border-right: none; }
+  .t-swiss .card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+  .t-swiss .card p { font-size: 0.9rem; line-height: 1.5; color: #555; }
+
+  /* ===== 4 — GLASS BENTO FUTURISM ===== */
+  .t-y2k {
+    background: #0a0514;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    position: relative;
+  }
+
+  .t-y2k::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 10%, rgba(255, 78, 199, 0.38), transparent 55%),
+      radial-gradient(ellipse 70% 60% at 85% 20%, rgba(168, 85, 247, 0.35), transparent 55%),
+      radial-gradient(ellipse 60% 50% at 50% 80%, rgba(79, 127, 255, 0.32), transparent 55%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(34, 211, 238, 0.25), transparent 55%);
+    pointer-events: none;
+  }
+
+  .t-y2k > * { position: relative; z-index: 1; }
+
+  .t-y2k .theme-header {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #fff;
+  }
+
+  .t-y2k .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 999px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 24px;
+  }
+  .t-y2k .tag .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ff4ec7;
+    box-shadow: 0 0 10px #ff4ec7;
+  }
+
+  .t-y2k h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+  }
+
+  .t-y2k h1 em {
+    font-style: italic;
+    font-weight: 500;
+    background: linear-gradient(180deg, #ffffff 0%, #d6d2f0 35%, #8a87b5 50%, #d6d2f0 65%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .t-y2k h1 .holo {
+    background: linear-gradient(135deg, #ff4ec7, #a855f7, #4f7fff, #22d3ee, #ff4ec7);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: holo 10s ease-in-out infinite;
+  }
+  @keyframes holo {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .t-y2k .lead {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+
+  .t-y2k .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+
+  .t-y2k .btn {
+    display: inline-block;
+    padding: 13px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s;
+  }
+  .t-y2k .btn-p {
+    background: linear-gradient(135deg, #ff4ec7, #a855f7);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 32px rgba(255, 78, 199, 0.4);
+  }
+  .t-y2k .btn-p:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 16px 48px rgba(255, 78, 199, 0.6);
+  }
+  .t-y2k .btn-s {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .t-y2k .btn-s:hover {
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-2px);
+  }
+
+  .t-y2k .bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .t-y2k .bento .card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .t-y2k .bento .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 50%);
+    pointer-events: none;
+  }
+  .t-y2k .bento .card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .t-y2k .bento .wide { grid-column: span 2; }
+  .t-y2k .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .t-y2k .card p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.65);
+    position: relative;
+  }
+  .t-y2k .card .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    display: block;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #ff4ec7, #a855f7, #4f7fff, #22d3ee);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: holo 10s ease-in-out infinite;
+    position: relative;
+  }
+  .t-y2k .card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.55);
+    display: block;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  /* Intro hero */
+  .intro {
+    min-height: 50vh;
+    padding: 140px 24px 80px;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .intro h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 20px;
+  }
+  .intro p { color: #aaa; max-width: 600px; margin: 0 auto 32px; font-size: 1.05rem; line-height: 1.6; }
+  .intro .jump {
+    display: inline-flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .intro .jump a {
+    padding: 10px 18px;
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+  }
+  .intro .jump a:hover { background: #e5e5e5; }
+
+  @media (max-width: 768px) {
+    .t-swiss .bottom-grid { grid-template-columns: 1fr; }
+    .t-y2k .bento { grid-template-columns: 1fr; }
+    .t-y2k .bento .wide { grid-column: auto; }
+    .index { font-size: 10px; }
+    .index a { padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="index">
+  <a href="#intro">Top</a>
+  <a href="#t1">01 Bruta</a>
+  <a href="#t2">02 Hack</a>
+  <a href="#t3">03 Swiss</a>
+  <a href="#t4">04 Y2K</a>
+</nav>
+
+<section class="intro" id="intro">
+  <h1>Four themes.<br>Pick one.</h1>
+  <p>Scroll through each full theme below. Each one reinterprets the same content — hero, CTAs, a stats grid, and product-style cards — so you can judge aesthetics side by side.</p>
+  <div class="jump">
+    <a href="#t1">→ Neobrutalist</a>
+    <a href="#t2">→ Hacker terminal</a>
+    <a href="#t3">→ Swiss maximalist</a>
+    <a href="#t4">→ Glass bento Y2K</a>
+  </div>
+</section>
+
+<!-- 1 — NEOBRUTALIST -->
+<section class="theme t-bruta" id="t1">
+  <span class="theme-header">01 / Neobrutalist</span>
+  <div class="theme-content">
+    <span class="tag">★ Cloud Engineer · Shipping</span>
+    <h1>Cloud infra<br>&amp; study<br>guides that<br>hit hard.</h1>
+    <p class="lead">Real diagrams. Hands-on labs. Practice questions from production work. Study guides for developers who want to get certified and land DevOps jobs. One flat $10.</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn-p">Browse guides →</a>
+      <a href="#" class="btn btn-s">About me</a>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="num">02</span><h3>Certs</h3><p>AWS Solutions Architect + Azure Administrator.</p></div>
+      <div class="card accent"><span class="num">200+</span><h3>Pages</h3><p>Published across two live study guides.</p></div>
+      <div class="card pink"><span class="num">$10</span><h3>Flat</h3><p>One-time, instant download, lifetime updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 — HACKER TERMINAL -->
+<section class="theme t-hack" id="t2">
+  <span class="theme-header">02 / Hacker terminal</span>
+  <div class="theme-content">
+    <span class="tag">status: online · certs: aws, az</span>
+    <h1>Cloud engineer<br>&amp; guide author<span class="cursor"></span></h1>
+    <p class="lead">Shipping scalable cloud systems by day, writing study guides by night. AWS SAA-C03, Docker, Kubernetes. Real diagrams, real labs, zero fluff. Instant PDF download.</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn-p">./browse_guides</a>
+      <a href="#" class="btn btn-s">cat about.md</a>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="num">02</span><h3>Certs</h3><p>// aws-saa-c03, azure-az-104 — active, verified</p></div>
+      <div class="card"><span class="num">200+</span><h3>Pages</h3><p>// published_works/ — two guides, 74 diagrams</p></div>
+      <div class="card"><span class="num">$10</span><h3>Flat</h3><p>// price.config — one-time, no subscription, no tiers</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — SWISS MAXIMALIST -->
+<section class="theme t-swiss" id="t3">
+  <span class="theme-header">03 / Swiss maximalist</span>
+  <div class="theme-content" style="padding-top: 40px;">
+    <div class="meta">
+      <span>№ 001 / INDEX</span>
+      <span>EST. 2024</span>
+    </div>
+    <h1>CLOUD<br>ENGINEER.<br><span class="accent">WRITER.</span><br>OPERATOR.</h1>
+    <div class="bottom-grid">
+      <div>
+        <p class="lead">I build cloud infrastructure by day and ship study guides for developers. AWS SAA-C03, Docker, Kubernetes. $10 flat.</p>
+        <div class="btn-row">
+          <a href="#" class="btn btn-p">BROWSE GUIDES →</a>
+          <a href="#" class="btn btn-s">ABOUT ME</a>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-cell"><span class="stat-num">02</span><span class="stat-lbl">CERTS · AWS · AZ</span></div>
+        <div class="stat-cell"><span class="stat-num">200+</span><span class="stat-lbl">PAGES PUBLISHED</span></div>
+        <div class="stat-cell"><span class="stat-num accent">$10</span><span class="stat-lbl">ONE FLAT PRICE</span></div>
+        <div class="stat-cell"><span class="stat-num">74</span><span class="stat-lbl">DIAGRAMS SHIPPED</span></div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Certs</h3><p>AWS Solutions Architect Associate (SAA-C03) + Microsoft Azure Administrator (AZ-104).</p></div>
+      <div class="card"><h3>Pages</h3><p>Published across two comprehensive study guides, 74 architecture diagrams, 10 hands-on labs.</p></div>
+      <div class="card"><h3>Flat price</h3><p>One-time payment, instant download, lifetime access to updates. No tiers, no subscription.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — GLASS BENTO Y2K -->
+<section class="theme t-y2k" id="t4">
+  <span class="theme-header">04 / Glass bento futurism</span>
+  <div class="theme-content">
+    <span class="tag"><span class="dot"></span>AWS &amp; Azure Certified · Available for work</span>
+    <h1>Cloud infra<br><span class="holo">&amp; study guides</span><br>for <em>developers.</em></h1>
+    <p class="lead">I ship scalable cloud systems by day and write the guides I wish I'd had when starting. AWS SAA-C03, Docker, Kubernetes. Real diagrams, hands-on labs, $10 flat.</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn-p">Browse guides →</a>
+      <a href="#" class="btn btn-s">About me</a>
+    </div>
+    <div class="bento">
+      <div class="card"><span class="label">Certifications</span><span class="num">02</span><p>AWS SAA-C03 · Azure AZ-104</p></div>
+      <div class="card"><span class="label">Pages shipped</span><span class="num">200+</span><p>Across two guides</p></div>
+      <div class="card wide"><span class="label">Flat price</span><span class="num">$10</span><p>One-time · instant download · lifetime updates · 30-day refund</p></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

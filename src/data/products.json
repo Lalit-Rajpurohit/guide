@@ -1,0 +1,80 @@
+[
+  {
+    "id": "how-to-use-claude",
+    "title": "How to Use Claude — The Complete Guide",
+    "subtitle": "Prompt like a pro, ship faster",
+    "shortDesc": "A free 200+ page crash course on Claude.ai and Claude Code. Two PDFs, 70+ diagrams, 50 prompts, a cheat sheet, 25 hands-on labs, and working code samples.",
+    "coverImage": "images/claude-cover.png",
+    "thumbnailImage": "images/claude-thumbnail.png",
+    "gumroadUrl": "https://lalitrajpurohit.gumroad.com/l/how-to-use-claude",
+    "priceFrom": 0,
+    "badge": "FREE",
+    "tiers": [
+      { "name": "Complete Bundle", "price": 0, "popular": true, "features": [
+        "Claude Fundamentals (PDF, 15 chapters + appendices)",
+        "Claude Code Power-User (PDF, 15 chapters + appendices)",
+        "50-prompt pack (PDF)",
+        "2-page cheat sheet (PDF)",
+        "Code samples — API demos, hooks, agents, minimal MCP server",
+        "Pay-what-you-want on Gumroad — tips welcome, not required"
+      ] }
+    ],
+    "features": [
+      "200+ pages across two in-depth PDFs — Fundamentals + Claude Code Power-User",
+      "70+ architecture and flow diagrams (TikZ, not screenshots)",
+      "50 ready-to-use prompts — writing, coding, analysis, learning, agents",
+      "Token discipline — prompt caching (90% off), Batch API (50% off), model-swap patterns",
+      "Claude Code deep-dive — hooks, MCP servers, subagents, skills, slash commands",
+      "25 hands-on labs + 100 practice questions with answers"
+    ],
+    "featureIcons": ["book-open", "layers", "message", "check-square", "terminal", "code"],
+    "tags": ["Claude", "Claude Code", "AI", "Prompt Engineering", "MCP", "Agents"]
+  },
+  {
+    "id": "saa-c03",
+    "title": "AWS SAA-C03 Hands-On Study Guide",
+    "subtitle": "From Zero to AWS Certified",
+    "shortDesc": "Pass the AWS Solutions Architect Associate exam by building real projects. 12-chapter e-book, 400 practice questions, 5 Terraform labs, and a 2-page cheat sheet.",
+    "coverImage": "images/saa-cover.png",
+    "thumbnailImage": "images/saa-thumbnail.png",
+    "gumroadUrl": "https://lalitrajpurohit.gumroad.com/l/saa-c03-guide",
+    "priceFrom": 10,
+    "badge": "BESTSELLER",
+    "tiers": [
+      { "name": "Complete Bundle", "price": 10, "popular": true, "features": ["E-book PDF (12 chapters, 120+ pages)", "5 Terraform labs (ZIP)", "2-page printable cheat sheet", "400 practice questions (PDF)"] }
+    ],
+    "features": [
+      "12-chapter e-book (120+ pages) with real AWS architecture diagrams",
+      "5 hands-on Terraform labs — IAM, 3-tier architecture, CloudFront, Cost Monitor, Serverless",
+      "400 original practice questions organized by the 4 exam domains",
+      "2-page printable cheat sheet with decision trees and keyword mapping",
+      "Exam day checklist + post-exam career guide"
+    ],
+    "featureIcons": ["book-open", "terminal", "help-circle", "file-text", "check-square"],
+    "tags": ["AWS", "Solutions Architect", "SAA-C03", "Terraform", "Cloud Certification"]
+  },
+  {
+    "id": "docker-kubernetes",
+    "title": "Docker & Kubernetes Complete Study Guide",
+    "subtitle": "From Zero to Production",
+    "shortDesc": "Master containerization and orchestration with 74 architecture diagrams, 10 hands-on labs, cheat sheets, and 100 practice questions across two comprehensive PDFs.",
+    "coverImage": "images/dk-cover.png",
+    "thumbnailImage": "images/dk-thumbnail.png",
+    "gumroadUrl": "https://lalitrajpurohit.gumroad.com/l/docker-kubernetes-guide",
+    "priceFrom": 10,
+    "badge": "NEW",
+    "tiers": [
+      { "name": "Complete Bundle", "price": 10, "popular": true, "features": ["Docker Complete Guide (PDF)", "Kubernetes Complete Guide (PDF)", "74 architecture diagrams", "10 hands-on labs", "100 practice questions", "Cheat sheets + interview tips"] }
+    ],
+    "features": [
+      "Docker Guide — 12 chapters, 31 diagrams, cheat sheet, 5 labs, 50 questions",
+      "Kubernetes Guide — 15 chapters, 43 diagrams, cheat sheet, 5 labs, 50 questions",
+      "74 professional architecture diagrams (TikZ, not screenshots)",
+      "10 copy-paste hands-on labs you can run on your own machine",
+      "Top 45 interview questions with model answers and whiteboard tips",
+      "All code samples included — Dockerfiles, YAML manifests, kubectl configs"
+    ],
+    "featureIcons": ["box", "package", "share", "terminal", "message", "code"],
+    "tags": ["Docker", "Kubernetes", "Containers", "DevOps", "Interview Prep"]
+  }
+]

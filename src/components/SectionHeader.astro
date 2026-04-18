@@ -1,0 +1,59 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  number?: string;
+}
+const { eyebrow, title, subtitle, align = 'left' } = Astro.props;
+---
+<header class={`section-header ${align === 'center' ? 'align-center' : ''}`}>
+  {eyebrow && <span class="tag">{eyebrow}</span>}
+  <h2 class="section-header-title" set:html={title}></h2>
+  {subtitle && <p class="section-header-subtitle">{subtitle}</p>}
+</header>
+
+<style>
+  .section-header {
+    margin-bottom: 56px;
+    max-width: 800px;
+  }
+  .align-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .section-header-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    margin-top: 14px;
+  }
+  .section-header-subtitle {
+    color: var(--color-text);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  :global(.section-header-title em),
+  :global(.section-header-title .serif) {
+    font-family: var(--font-display-italic);
+    font-style: italic;
+    font-weight: 700;
+    text-transform: none;
+  }
+  :global(.section-header-title .accent) {
+    color: var(--color-accent);
+  }
+  :global(.section-header-title .underline) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 8px;
+    text-underline-offset: 4px;
+  }
+</style>

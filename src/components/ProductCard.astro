@@ -1,0 +1,331 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  shortDesc: string;
+  coverImage: string;
+  priceFrom: number;
+  productUrl: string;
+  gumroadUrl?: string;
+  tags: string[];
+  highlights?: string[];
+  index?: number;
+  badge?: string;
+}
+
+const {
+  title,
+  subtitle,
+  shortDesc,
+  coverImage,
+  priceFrom,
+  productUrl,
+  gumroadUrl,
+  tags,
+  highlights = [],
+  index = 0,
+  badge
+} = Astro.props;
+
+const num = String(index + 1).padStart(2, '0');
+const bgMap = ['card-green', 'card-blue', 'card-pink', ''];
+const bgClass = bgMap[index % bgMap.length];
+const isFree = priceFrom === 0;
+const buyLabel = isFree ? 'GET IT FREE →' : `BUY FOR $${priceFrom} →`;
+const BASE = import.meta.env.BASE_URL;
+const resolvedCover = coverImage.startsWith('http') ? coverImage : `${BASE}${coverImage.replace(/^\//, '')}`;
+---
+
+<article class={`product-card ${bgClass}`}>
+  <a href={productUrl} class="product-image-wrap" aria-label={`${title} — view details`}>
+    <img src={resolvedCover} alt={title} loading="lazy" />
+    {badge && <span class="product-badge">★ {badge}</span>}
+    <span class={`product-price-sticker ${isFree ? 'is-free' : ''}`}>
+      {isFree ? (
+        <span class="free-label">FREE</span>
+      ) : (
+        <><span class="dollar">$</span>{priceFrom}</>
+      )}
+    </span>
+    <span class="product-num">{num}</span>
+  </a>
+
+  <div class="product-body">
+    <span class="product-subtitle">→ {subtitle}</span>
+    <h3 class="product-title">
+      <a href={productUrl}>{title}</a>
+    </h3>
+    <p class="product-desc">{shortDesc}</p>
+
+    {highlights.length > 0 && (
+      <ul class="product-highlights">
+        {highlights.slice(0, 3).map(h => <li>{h}</li>)}
+      </ul>
+    )}
+
+    <div class="product-tags">
+      {tags.slice(0, 4).map(tag => <span class="chip">{tag}</span>)}
+    </div>
+  </div>
+
+  <div class="product-cta-row">
+    <a href={`${productUrl}#demo`} class="product-details">▶ WATCH DEMO</a>
+    <a
+      href={gumroadUrl ?? productUrl}
+      class="product-buy"
+      target={gumroadUrl ? '_blank' : undefined}
+      rel={gumroadUrl ? 'noopener noreferrer' : undefined}
+    >
+      {buyLabel}
+    </a>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: var(--shadow-hover-lg);
+  }
+
+  .product-card.card-green { background: var(--accent-green); }
+  .product-card.card-pink  { background: var(--accent-pink); }
+  .product-card.card-blue  { background: var(--accent-blue); }
+
+  /* Image area */
+  .product-image-wrap {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #fff;
+    border-bottom: 3px solid #000;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .product-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover .product-image-wrap img {
+    transform: scale(1.04);
+  }
+
+  .product-num {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    padding: 6px 10px;
+    background: #000;
+    color: var(--color-bg);
+    border: 3px solid #000;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    background: var(--color-accent);
+    color: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-price-sticker {
+    position: absolute;
+    bottom: -22px;
+    right: 22px;
+    width: 88px;
+    height: 88px;
+    background: #000;
+    color: var(--color-accent);
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.2rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    transform: rotate(-6deg);
+    z-index: 2;
+  }
+
+  .product-price-sticker .dollar {
+    font-size: 0.55em;
+    vertical-align: 35%;
+    margin-right: 2px;
+  }
+
+  .product-price-sticker.is-free {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .product-price-sticker .free-label {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  /* Body */
+  .product-body {
+    padding: 26px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .product-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #000;
+  }
+
+  .product-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .product-title a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .product-title a:hover { color: var(--color-accent); }
+
+  .product-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .product-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .product-highlights li {
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .product-highlights li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* CTA row */
+  .product-card .product-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    border-top: 3px solid #000;
+    width: 100%;
+  }
+
+  .product-card a.product-details,
+  .product-card a.product-buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 18px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .product-card a.product-details {
+    background: #fff;
+    color: #000;
+    border-right: 3px solid #000;
+  }
+
+  .product-card a.product-details:hover {
+    background: #000;
+    color: var(--color-bg);
+  }
+
+  .product-card a.product-buy {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .product-card a.product-buy:hover {
+    background: #000;
+    color: var(--color-accent);
+  }
+
+  /* Kill global <a> underline inside card */
+  .product-card a { text-decoration: none; }
+  .product-title a { text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .product-cta-row { grid-template-columns: 1fr; }
+    .product-card a.product-details { border-right: none; border-bottom: 3px solid #000; }
+  }
+
+  @media (max-width: 520px) {
+    .product-price-sticker { width: 76px; height: 76px; font-size: 1.8rem; bottom: -18px; right: 16px; }
+    .product-price-sticker .free-label { font-size: 1.1rem; }
+    .product-body { padding: 22px 18px 16px; }
+    .product-card a.product-details,
+    .product-card a.product-buy { padding: 14px 14px; font-size: 0.88rem; }
+  }
+</style>

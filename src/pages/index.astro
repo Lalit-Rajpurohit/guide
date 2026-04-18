@@ -1,0 +1,425 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import products from '../data/products.json';
+import projects from '../data/projects.json';
+
+const BASE = import.meta.env.BASE_URL;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Lalit Rajpurohit",
+  "jobTitle": "Cloud & DevOps Engineer",
+  "url": "https://lalitrajpurohit.github.io",
+  "sameAs": [
+    "https://github.com/Lalit-Rajpurohit",
+    "https://www.linkedin.com/in/lalit-rajpurohit",
+    "https://lalitrajpurohit.gumroad.com"
+  ],
+  "description": "Cloud & DevOps Engineer, AWS & Azure Certified. Building scalable infrastructure, creating study guides for cloud certifications and container technologies.",
+  "knowsAbout": ["AWS", "Azure", "Docker", "Kubernetes", "Terraform", "CI/CD", "Spring Boot"]
+};
+---
+
+<BaseLayout
+  title="Lalit Rajpurohit — Cloud & DevOps Engineer | Study Guides & Projects"
+  description="Cloud & DevOps Engineer, AWS & Azure Certified. Study guides for AWS SAA-C03, Docker, and Kubernetes."
+  jsonLd={jsonLd}
+>
+  <Hero />
+
+  <!-- Products (shop) -->
+  <section class="section-alt reveal shop-section" id="products">
+    <div class="container">
+      <SectionHeader
+        eyebrow="01 / THE SHOP"
+        title="SHOP <span class='accent underline'>STUDY GUIDES.</span>"
+        subtitle="Three comprehensive guides — the Claude one is free. Instant download, lifetime updates."
+      />
+      <div class="products-grid">
+        {products.map((p, i) => (
+          <ProductCard
+            title={p.title}
+            subtitle={p.subtitle}
+            shortDesc={p.shortDesc}
+            coverImage={p.coverImage}
+            priceFrom={p.priceFrom}
+            productUrl={`${BASE}products/${p.id}/`}
+            gumroadUrl={p.gumroadUrl}
+            tags={p.tags}
+            highlights={p.features.slice(0, 3)}
+            index={i}
+            badge={p.badge}
+          />
+        ))}
+      </div>
+
+      <div class="shop-footer-bar">
+        <span class="shop-footer-label">★ START WITH THE FREE CLAUDE GUIDE — 200+ PAGES</span>
+        <a href="https://lalitrajpurohit.gumroad.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          VIEW ALL ON GUMROAD ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section reveal" id="projects">
+    <div class="container">
+      <SectionHeader
+        eyebrow="02 / OPEN SOURCE"
+        title="PROJECTS.<br/>CODE IS <span class='accent'>PUBLIC.</span>"
+        subtitle="Cloud architecture, AI agents, and full-stack applications. Everything on GitHub."
+      />
+      <div class="projects-grid">
+        {projects.map((p, i) => (
+          <ProjectCard
+            title={p.title}
+            desc={p.desc}
+            tech={p.tech}
+            github={p.github}
+            index={i}
+          />
+        ))}
+      </div>
+      <div class="projects-cta">
+        <a href="https://github.com/Lalit-Rajpurohit?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          ALL REPOS ON GITHUB ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section-alt reveal" id="about">
+    <div class="container">
+      <SectionHeader
+        eyebrow="03 / PROFILE"
+        title="ENGINEER BY DAY.<br/><span class='accent underline'>WRITER</span> BY NIGHT."
+      />
+
+      <div class="about-layout">
+        <div class="about-prose">
+          <p class="lead">
+            I'm a <strong>Cloud &amp; DevOps engineer</strong> with hands-on experience designing, deploying, and automating modern cloud infrastructure.
+          </p>
+          <p>
+            I specialize in building scalable, secure, highly available systems with AWS, Azure, Docker, Kubernetes, and Terraform. I hold <strong>AWS Solutions Architect Associate</strong> and <strong>Microsoft Azure Administrator</strong> certs.
+          </p>
+          <p>
+            I write study guides because I couldn't find material that actually showed <em>how</em> things work — with real diagrams, real code, real examples. Everything comes from daily production experience.
+          </p>
+        </div>
+
+        <aside class="about-stats card card-pink">
+          <span class="stats-heading">→ RECEIPTS</span>
+          <ul class="stat-list">
+            <li><span>Certifications</span><strong>02</strong></li>
+            <li><span>Live guides</span><strong>03</strong></li>
+            <li><span>Pages published</span><strong>500+</strong></li>
+            <li><span>TikZ diagrams</span><strong>140+</strong></li>
+            <li><span>Hands-on labs</span><strong>40</strong></li>
+            <li><span>Practice Qs</span><strong>600+</strong></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="skills-block">
+        <h3 class="skills-heading">
+          <span class="tag">→ STACK</span>
+          WHAT I BUILD&nbsp;WITH.
+        </h3>
+
+        <div class="skills-grid">
+          <div class="skill-group card card-green">
+            <h4>A / CLOUD &amp; DEVOPS</h4>
+            <div class="skill-chips">
+              {["AWS", "Azure", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Helm", "Prometheus"].map(s => <span class="chip">{s}</span>)}
+            </div>
+          </div>
+          <div class="skill-group card card-blue">
+            <h4>B / BACKEND &amp; LANGUAGES</h4>
+            <div class="skill-chips">
+              {["Java", "Spring Boot", "Python", "Node.js", "TypeScript", "REST APIs", "PostgreSQL", "MongoDB"].map(s => <span class="chip">{s}</span>)}
+            </div>
+          </div>
+          <div class="skill-group card card-pink">
+            <h4>C / AI &amp; AUTOMATION</h4>
+            <div class="skill-chips">
+              {["OpenAI API", "Claude API", "LangChain", "n8n", "AI Agents", "GitHub Copilot"].map(s => <span class="chip">{s}</span>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section reveal" id="contact">
+    <div class="container">
+      <SectionHeader
+        eyebrow="04 / REACH OUT"
+        title="SAY <span class='accent underline'>HELLO.</span>"
+        subtitle="Question about a guide, collaboration idea, or just want to say hi? Pick a channel."
+        align="center"
+      />
+      <div class="contact-grid">
+        <a href="mailto:rajpurohitlalit181@gmail.com" class="contact-tile card">
+          <span class="contact-num">A</span>
+          <div>
+            <span class="contact-label">EMAIL</span>
+            <span class="contact-value">rajpurohitlalit181@gmail.com</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/lalit-rajpurohit" target="_blank" rel="noopener noreferrer" class="contact-tile card card-green">
+          <span class="contact-num">B</span>
+          <div>
+            <span class="contact-label">LINKEDIN</span>
+            <span class="contact-value">lalit-rajpurohit</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://github.com/Lalit-Rajpurohit" target="_blank" rel="noopener noreferrer" class="contact-tile card card-pink">
+          <span class="contact-num">C</span>
+          <div>
+            <span class="contact-label">GITHUB</span>
+            <span class="contact-value">Lalit-Rajpurohit</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://lalitrajpurohit.gumroad.com" target="_blank" rel="noopener noreferrer" class="contact-tile card card-blue">
+          <span class="contact-num">D</span>
+          <div>
+            <span class="contact-label">GUMROAD</span>
+            <span class="contact-value">lalitrajpurohit</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .shop-section { padding-top: 56px; padding-bottom: 72px; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .shop-footer-bar {
+    margin-top: 56px;
+    padding: 18px 24px;
+    background: #000;
+    color: var(--color-bg);
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .shop-footer-label {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .products-grid { grid-template-columns: 1fr; gap: 48px; }
+    .shop-footer-bar { flex-direction: column; align-items: flex-start; }
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .projects-cta {
+    text-align: center;
+    margin-top: 56px;
+  }
+
+  /* About */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+    padding-bottom: 56px;
+    margin-bottom: 56px;
+    border-bottom: 3px solid #000;
+    align-items: start;
+  }
+
+  .about-prose .lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.8vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .about-prose p {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .about-prose p:last-child { margin-bottom: 0; }
+  .about-prose strong { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+  .about-prose em { font-style: italic; font-weight: 700; }
+
+  .about-stats { padding: 28px; }
+
+  .stats-heading {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .stat-list {
+    list-style: none;
+  }
+
+  .stat-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 2px solid #000;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .stat-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .stat-list strong {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: -0.04em;
+  }
+
+  /* Skills */
+  .skills-heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .skills-heading .tag {
+    font-size: 0.75rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-group h4 {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .contact-tile {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    text-decoration: none;
+  }
+
+  .contact-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .contact-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    word-break: break-all;
+  }
+
+  .contact-arrow {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-layout { grid-template-columns: 1fr; gap: 24px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>

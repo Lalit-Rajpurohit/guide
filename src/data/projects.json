@@ -1,0 +1,58 @@
+[
+  {
+    "title": "AI Tools Discovery Agent",
+    "desc": "Local-first tool (n8n + Docker + LLM) to discover AI tools on GitHub with daily email digests.",
+    "tech": ["n8n", "Docker", "LLM", "Email"],
+    "github": "https://github.com/Lalit-Rajpurohit/AI-Tools-Discovery-Agent",
+    "category": "ai"
+  },
+  {
+    "title": "CloudCost — AWS Cost Monitor",
+    "desc": "AWS cost monitoring app with budget alerts, REST APIs, and React dashboard.",
+    "tech": ["Spring Boot", "React", "AWS", "REST API"],
+    "github": "https://github.com/Lalit-Rajpurohit/CloudCost",
+    "category": "cloud"
+  },
+  {
+    "title": "AWS 3-Tier Architecture",
+    "desc": "Production-ready 3-tier web architecture with VPC, ALB, Auto Scaling, and RDS.",
+    "tech": ["AWS", "VPC", "ALB", "RDS", "Terraform"],
+    "github": "https://github.com/Lalit-Rajpurohit/aws-3-tier-architecture",
+    "category": "cloud"
+  },
+  {
+    "title": "AI System Design Generator",
+    "desc": "AI-powered platform that transforms requirements into complete system architecture designs.",
+    "tech": ["OpenAI", "Python", "Architecture", "AI"],
+    "github": "https://github.com/Lalit-Rajpurohit/AI-System-Design-Generator",
+    "category": "ai"
+  },
+  {
+    "title": "ECS Fargate Containerized App",
+    "desc": "Serverless container deployment with ECS Fargate, ALB, and Auto Scaling.",
+    "tech": ["Docker", "ECS", "Fargate", "ALB"],
+    "github": "https://github.com/Lalit-Rajpurohit/AWS-ECS-Fargate-Containerized-Web-App-with-ALB-Autoscaling",
+    "category": "cloud"
+  },
+  {
+    "title": "E2EE Chat Application",
+    "desc": "End-to-End Encrypted real-time chat with secure communication.",
+    "tech": ["Spring Boot", "WebSocket", "Encryption"],
+    "github": "https://github.com/Lalit-Rajpurohit/E2EE-Chat-Application",
+    "category": "fullstack"
+  },
+  {
+    "title": "Serverless Contact Form",
+    "desc": "Serverless architecture using Lambda, API Gateway, DynamoDB, and SES.",
+    "tech": ["Lambda", "API Gateway", "DynamoDB", "SES"],
+    "github": "https://github.com/Lalit-Rajpurohit/Create-contact-form-using-AWS",
+    "category": "cloud"
+  },
+  {
+    "title": "Banking System",
+    "desc": "Full-featured banking application with Java and Spring Boot.",
+    "tech": ["Java", "Spring Boot", "MySQL", "REST API"],
+    "github": "https://github.com/Lalit-Rajpurohit/Banking-System",
+    "category": "fullstack"
+  }
+]

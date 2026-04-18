@@ -1,0 +1,485 @@
+/* ============================================================
+   Neobrutalist — warm yellow, chunky black, hard shadows
+   ============================================================ */
+
+:root {
+  /* Palette */
+  --color-bg:            #fef250;
+  --color-bg-alt:        #ffffff;
+  --color-bg-elevated:   #ffffff;
+  --color-bg-subtle:     #fff7a8;
+  --color-bg-dark:       #000000;
+  --color-text:          #000000;
+  --color-text-muted:    #333333;
+  --color-text-subtle:   #666666;
+  --color-text-inverse:  #ffffff;
+  --color-border:        #000000;
+  --color-border-strong: #000000;
+  --color-rule:          #000000;
+
+  /* Accents */
+  --color-accent:        #ff3b30;
+  --color-accent-hover:  #e02d22;
+  --color-accent-text:   #ffffff;
+  --color-accent-soft:   #ffd7d4;
+  --color-accent-deep:   #cc1a0f;
+  --accent-red:    #ff3b30;
+  --accent-green:  #00d9a0;
+  --accent-pink:   #ff80bf;
+  --accent-blue:   #4da6ff;
+  --accent-purple: #8b5cf6;
+  --accent-orange: #ff9500;
+
+  /* Legacy aliases */
+  --color-primary:       var(--color-accent);
+  --color-primary-light: var(--color-accent);
+  --color-primary-dark:  var(--color-accent-hover);
+  --color-secondary:     var(--accent-green);
+  --color-text-light:    var(--color-text-subtle);
+  --color-success:       var(--accent-green);
+  --color-danger:        var(--color-accent);
+  --color-warning:       var(--accent-orange);
+
+  /* Fonts */
+  --font-display:        'Archivo Black', Impact, 'Arial Black', sans-serif;
+  --font-display-italic: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:           'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading:        var(--font-display);
+  --font-mono:           'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Zero radii */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-full: 999px;
+
+  /* Hard offset shadows */
+  --shadow-sm:        3px 3px 0 #000;
+  --shadow-md:        6px 6px 0 #000;
+  --shadow-lg:        8px 8px 0 #000;
+  --shadow-xl:        12px 12px 0 #000;
+  --shadow-hover:     9px 9px 0 #000;
+  --shadow-hover-lg:  14px 14px 0 #000;
+  --shadow-glow:      none;
+  --shadow-hard:      var(--shadow-md);
+  --shadow-hard-sm:   var(--shadow-sm);
+
+  /* Borders */
+  --border-thin:  2px;
+  --border:       3px;
+  --border-thick: 4px;
+
+  /* Spacing */
+  --space-section-sm: 72px;
+  --space-section-md: 112px;
+  --space-section-lg: 160px;
+
+  /* Containers */
+  --max-width:        1280px;
+  --max-width-text:   680px;
+  --max-width-narrow: 960px;
+  --nav-height: 72px;
+
+  /* Kill gradients */
+  --gradient-mesh:  none;
+  --gradient-accent: var(--color-accent);
+  --gradient-holo: none;
+  --gradient-chrome: none;
+  --grid-bg: none;
+
+  /* Legacy glass (unused) */
+  --glass-bg: transparent;
+  --glass-bg-strong: transparent;
+  --glass-border: #000;
+}
+
+/* Reset */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  color-scheme: light;
+  /* Prevent horizontal scroll without creating a new scrolling container —
+     `clip` (unlike `hidden`) does NOT break position:fixed on mobile browsers.
+     Fallback to `hidden` on the rare pre-2022 browser. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  /* Do NOT set overflow-x on body — it creates a containing block for fixed elements
+     and breaks the mobile navbar. */
+  width: 100%;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+::selection { background: #000; color: var(--color-bg); }
+
+a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.15s, background 0.15s;
+}
+
+a:hover { color: var(--color-accent); }
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+h1 { font-size: clamp(2.75rem, 10vw, 8rem); }
+h2 { font-size: clamp(2rem, 5.5vw, 4.5rem); }
+h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+h4 { font-size: 1.1rem; }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.display-italic {
+  font-family: var(--font-display-italic);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.accent { color: var(--color-accent); }
+.accent-green { color: var(--accent-green); }
+.accent-pink { color: var(--accent-pink); }
+.accent-blue { color: var(--accent-blue); }
+
+.eyebrow,
+.num-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text);
+}
+
+.eyebrow {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  padding: 4px 10px;
+  border: 2px solid #000;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1.5deg);
+}
+
+/* Tag — rotated, chunky */
+.tag {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 3px solid #000;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-2deg);
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-narrow { max-width: var(--max-width-narrow); }
+.container-text { max-width: var(--max-width-text); }
+
+.section {
+  padding: var(--space-section-md) 0;
+  border-bottom: var(--border-thick) solid #000;
+  position: relative;
+  /* Clip rotated children (cta-blocks, tags, stickers) so they don't bleed into adjacent sections */
+  overflow: hidden;
+}
+
+.section-alt {
+  padding: var(--space-section-md) 0;
+  background: var(--color-bg-alt);
+  border-bottom: var(--border-thick) solid #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-tight { padding: var(--space-section-sm) 0; }
+.section-spacious { padding: var(--space-section-lg) 0; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 56px;
+  max-width: 580px;
+  font-weight: 500;
+}
+
+.text-center { text-align: center; }
+.text-center .section-subtitle { margin-left: auto; margin-right: auto; }
+
+/* Buttons — chunky with offset shadow */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: var(--border) solid #000;
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  border-radius: 0;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-hover);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary,
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.btn-secondary {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+}
+
+.btn-gumroad {
+  background: #000;
+  color: var(--color-bg);
+  font-size: 1rem;
+  padding: 18px 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-gumroad:hover {
+  background: #000;
+  color: var(--color-bg);
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-hover-lg);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: #000;
+  color: var(--color-bg);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Cards — chunky blocks */
+.card {
+  background: var(--color-bg-alt);
+  border: var(--border) solid #000;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  border-radius: 0;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-green { background: var(--accent-green); }
+.card-pink { background: var(--accent-pink); }
+.card-blue { background: var(--accent-blue); }
+.card-red { background: var(--color-accent); color: var(--color-text-inverse); }
+.card-dark { background: #000; color: var(--color-bg); }
+
+/* Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+/* Badges */
+.price-badge {
+  display: inline-flex;
+  padding: 6px 14px;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-weight: 900;
+  font-size: 0.85rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid #000;
+  box-shadow: var(--shadow-sm);
+}
+
+.popular-tag {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border: 2px solid #000;
+}
+
+/* Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Glass compat (unused in brutalist) */
+.glass, .glass-strong {
+  background: var(--color-bg-alt);
+  border: var(--border) solid #000;
+  box-shadow: var(--shadow-md);
+}
+
+.bg-grid, .bg-mesh { background: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .tag, .eyebrow { transform: none; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .section, .section-alt { padding: 80px 0; }
+}
+
+@media (max-width: 768px) {
+  .section, .section-alt { padding: var(--space-section-sm) 0; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .container { padding: 0 20px; }
+  /* Soften hard shadows on mobile — 12px offsets look clumsy on narrow screens */
+  :root {
+    --shadow-xl:        8px 8px 0 #000;
+    --shadow-lg:        6px 6px 0 #000;
+    --shadow-hover-lg:  10px 10px 0 #000;
+  }
+  .section-subtitle { margin-bottom: 40px; }
+}
+
+@media (max-width: 520px) {
+  .container { padding: 0 16px; }
+  .btn { padding: 12px 20px; font-size: 0.82rem; }
+  .btn-gumroad { font-size: 0.92rem; padding: 16px 24px; }
+  :root {
+    --shadow-xl:        6px 6px 0 #000;
+    --shadow-lg:        5px 5px 0 #000;
+    --shadow-md:        4px 4px 0 #000;
+    --shadow-hover:     6px 6px 0 #000;
+    --shadow-hover-lg:  7px 7px 0 #000;
+  }
+  .section, .section-alt { padding: 56px 0; }
+  .tag { font-size: 0.68rem; padding: 5px 10px; transform: none; }
+  .eyebrow { transform: none; }
+
+  /* Kill all rotations on small screens — they bleed outside containers even with overflow:hidden
+     in some mobile browsers. The visual trade-off (flat blocks instead of tilted) is worth the
+     layout stability. */
+  .cta-block,
+  .cover-frame,
+  .price-badge,
+  .product-price-sticker,
+  .logo-block,
+  .card { transform: none !important; }
+}
+
+@media (max-width: 380px) {
+  .container { padding: 0 14px; }
+  .btn { font-size: 0.78rem; padding: 11px 16px; }
+  h1 { font-size: clamp(2rem, 9vw, 4rem); }
+}

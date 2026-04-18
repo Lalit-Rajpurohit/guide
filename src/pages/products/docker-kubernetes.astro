@@ -1,0 +1,617 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PricingTable from '../../components/PricingTable.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Icon from '../../components/Icon.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
+import products from '../../data/products.json';
+
+const product = products.find(p => p.id === 'docker-kubernetes')!;
+const BASE = import.meta.env.BASE_URL;
+const coverImage = product.coverImage.startsWith('http')
+  ? product.coverImage
+  : `${BASE}${product.coverImage.replace(/^\//, '')}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": product.title,
+  "description": product.shortDesc,
+  "image": `https://lalit-rajpurohit.github.io${BASE}${product.coverImage.replace(/^\//, '')}`,
+  "url": `https://lalit-rajpurohit.github.io${BASE}products/docker-kubernetes/`,
+  "brand": { "@type": "Person", "name": "Lalit Rajpurohit" },
+  "offers": product.tiers.map(t => ({
+    "@type": "Offer",
+    "name": t.name,
+    "price": t.price,
+    "priceCurrency": "USD",
+    "url": product.gumroadUrl,
+    "availability": "https://schema.org/InStock"
+  }))
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://lalit-rajpurohit.github.io${BASE}` },
+    { "@type": "ListItem", "position": 2, "name": "Products", "item": `https://lalit-rajpurohit.github.io${BASE}#products` },
+    { "@type": "ListItem", "position": 3, "name": product.title }
+  ]
+};
+
+const dockerChapters = ["Introduction to Containers","Docker Architecture & Core Concepts","Working with Docker Images","Docker Networking","Docker Volumes & Storage","Docker Compose","Multi-Stage Builds & Optimization","Docker Security","CI/CD with Docker","Troubleshooting & Best Practices","Interview Tips & Tricks","50 Practice Questions","Cheat Sheet (printable)","5 Hands-On Labs"];
+const k8sChapters = ["Introduction to Kubernetes","Kubernetes Architecture","Pods — The Smallest Unit","Workload Controllers","Services & Networking","Ingress & Load Balancing","ConfigMaps & Secrets","Storage — PV, PVC, StorageClass","Namespaces & RBAC","Helm — Package Management","Monitoring & Logging","Kubernetes Security","Production Best Practices","Interview Tips & Tricks","50 Practice Questions","Cheat Sheet (printable)","5 Hands-On Labs"];
+---
+
+<BaseLayout
+  title={`${product.title} — Lalit Rajpurohit`}
+  description={product.shortDesc}
+  ogImage={coverImage}
+  jsonLd={jsonLd}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <!-- Hero -->
+  <section class="product-hero">
+    <div class="container">
+      <a href={BASE} class="back-link">← BACK TO HOME</a>
+      <div class="product-hero-grid">
+        <div class="product-hero-text">
+          <span class="tag">{product.subtitle.toUpperCase()}</span>
+          <h1 class="product-hero-title">{product.title}</h1>
+          <p class="product-hero-desc">{product.shortDesc}</p>
+          <div class="hero-actions">
+            <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gumroad">
+              GET IT FOR ${product.priceFrom} →
+            </a>
+            <a href="#pricing" class="btn btn-secondary">SEE WHAT'S INSIDE</a>
+          </div>
+          <div class="hero-tags">
+            {product.tags.map(t => <span class="chip">{t}</span>)}
+          </div>
+        </div>
+        <div class="product-hero-visual">
+          <div class="cover-frame">
+            <img src={coverImage} alt={product.title} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <DemoVideo
+    src={`${BASE}videos/docker-kubernetes-demo.mp4`}
+    poster={coverImage}
+    title="SEE BOTH GUIDES IN ACTION."
+    subtitle="Walkthrough of the Docker and Kubernetes guides — 74 diagrams, 10 labs, and 100 practice questions — before you buy."
+  />
+
+  <!-- Features -->
+  <section class="section-alt reveal" id="features">
+    <div class="container">
+      <SectionHeader
+        eyebrow="★ WHAT YOU GET"
+        title="TWO GUIDES.<br/><span class='accent underline'>200+</span> PAGES."
+        subtitle="Every concept comes with a diagram, a code sample, and a lab. No screenshots of terminal output — real architecture drawings."
+        align="center"
+      />
+      <ul class="feature-grid">
+        {product.features.map((f, i) => {
+          const bgClasses = ['', 'card-green', 'card-pink', 'card-blue', '', 'card-green'];
+          const bg = bgClasses[i % bgClasses.length];
+          return (
+            <li class={`feature-card card ${bg}`}>
+              <span class="feature-icon-block">
+                <Icon name={product.featureIcons?.[i] || 'check'} size={24} strokeWidth={2.4} />
+              </span>
+              <div>
+                <span class="feature-num">№ {String(i + 1).padStart(2, '0')}</span>
+                <p>{f}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Two Guides -->
+  <section class="section reveal">
+    <div class="container">
+      <SectionHeader
+        eyebrow="◆ THE GUIDES"
+        title="DOCKER <em>&amp;</em> KUBERNETES<br/><span class='accent'>— TWO BOOKS.</span>"
+        subtitle="Each one stands on its own. Together they cover containerization from zero to production."
+        align="center"
+      />
+
+      <div class="guides-stats">
+        <div class="stat-cell card-green"><strong>200+</strong><span>PAGES</span></div>
+        <div class="stat-cell card-pink"><strong>74</strong><span>DIAGRAMS</span></div>
+        <div class="stat-cell card-blue"><strong>10</strong><span>LABS</span></div>
+        <div class="stat-cell"><strong>100</strong><span>QUESTIONS</span></div>
+      </div>
+
+      <div class="guides-grid">
+        <div class="guide-card">
+          <div class="guide-header docker-header">
+            <div>
+              <span class="guide-eyebrow">PART 1</span>
+              <h3>DOCKER GUIDE</h3>
+            </div>
+            <span class="guide-pages">80–100 PAGES</span>
+          </div>
+          <ol class="guide-chapters">
+            {dockerChapters.map((c, i) => (
+              <li>
+                <span class="chapter-num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="guide-card">
+          <div class="guide-header k8s-header">
+            <div>
+              <span class="guide-eyebrow">PART 2</span>
+              <h3>KUBERNETES GUIDE</h3>
+            </div>
+            <span class="guide-pages">100–120 PAGES</span>
+          </div>
+          <ol class="guide-chapters">
+            {k8sChapters.map((c, i) => (
+              <li>
+                <span class="chapter-num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section-alt reveal" id="pricing">
+    <div class="container">
+      <SectionHeader
+        eyebrow="◆ PRICING"
+        title="ONE PRICE.<br/><span class='accent'>EVERYTHING IN.</span>"
+        subtitle="Both guides, all labs, every diagram. One-time payment, lifetime access to updates."
+        align="center"
+      />
+      <PricingTable tiers={product.tiers} gumroadUrl={product.gumroadUrl} />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section reveal" id="faq">
+    <div class="container faq-container">
+      <SectionHeader
+        eyebrow="? FAQ"
+        title="QUESTIONS, <em>answered.</em>"
+        align="center"
+      />
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What format are the guides in?</summary>
+          <div class="faq-body"><p>Both guides are PDF files you can read on any device. They include all diagrams, code blocks, and practice questions inline. Code samples are also provided as separate files you can download and run.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need prior Docker or Kubernetes experience?</summary>
+          <div class="faq-body"><p>No. Both guides start from absolute zero ("what is a container?") and build up to production-level topics. They're designed for all skill levels.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Will this help me prepare for CKA/CKAD exams?</summary>
+          <div class="faq-body"><p>While not specifically targeted at CKA/CKAD, the Kubernetes guide covers all core topics tested in those exams. The hands-on labs and practice questions are excellent preparation.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use the code samples in my own projects?</summary>
+          <div class="faq-body"><p>Absolutely. All Dockerfiles, YAML manifests, and code examples are yours to use in personal and professional projects.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What if I'm not satisfied?</summary>
+          <div class="faq-body"><p>You're covered by a 30-day money-back guarantee. If the guides don't meet your expectations, email me for a full refund — no questions asked.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-alt cta-section reveal">
+    <div class="container">
+      <div class="cta-block">
+        <h2 class="cta-title">READY TO MASTER<br/><span class="accent underline">DOCKER &amp; K8S</span>?</h2>
+        <p>200+ pages, 74 diagrams, 10 labs, 100 practice questions.</p>
+        <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gumroad">
+          GET THE GUIDES — ${product.priceFrom}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .product-hero {
+    padding-top: calc(var(--nav-height) + 48px);
+    padding-bottom: 80px;
+    border-bottom: var(--border-thick) solid #000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    border: 2px solid #000;
+    padding: 6px 12px;
+    background: #fff;
+    box-shadow: 3px 3px 0 #000;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .back-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+    color: var(--color-accent);
+    background: #fff;
+  }
+
+  .product-hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .product-hero-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    margin: 20px 0;
+  }
+
+  .product-hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    font-weight: 500;
+    max-width: 540px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cover-frame {
+    padding: 16px;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-xl);
+    transform: rotate(-2deg);
+    transition: transform 0.3s;
+  }
+
+  .cover-frame:hover { transform: rotate(1deg); }
+
+  .cover-frame img {
+    width: 100%;
+    height: auto;
+    border: 2px solid #000;
+  }
+
+  /* Feature grid */
+  .feature-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .feature-icon-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: #000;
+    color: var(--color-bg);
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    flex-shrink: 0;
+  }
+
+  .feature-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .feature-card p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  /* Stats */
+  .guides-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 920px;
+    margin: 0 auto 40px;
+  }
+
+  .stat-cell {
+    padding: 20px 16px;
+    text-align: center;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .stat-cell:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hover);
+  }
+  .stat-cell.card-green { background: var(--accent-green); }
+  .stat-cell.card-pink { background: var(--accent-pink); }
+  .stat-cell.card-blue { background: var(--accent-blue); }
+
+  .stat-cell strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+
+  .stat-cell span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Guide grid */
+  .guides-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .guide-card {
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .guide-header {
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 3px solid #000;
+  }
+
+  .docker-header { background: #0db7ed; color: #fff; }
+  .k8s-header { background: #326ce5; color: #fff; }
+
+  .guide-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
+  }
+
+  .guide-header h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .guide-pages {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    background: #fff;
+    color: #000;
+    padding: 4px 10px;
+    border: 2px solid #000;
+    white-space: nowrap;
+  }
+
+  .guide-chapters {
+    list-style: none;
+    padding: 20px 24px;
+  }
+
+  .guide-chapters li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px dashed #000;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .guide-chapters li:last-child { border-bottom: none; }
+
+  .chapter-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    min-width: 2.2ch;
+  }
+
+  /* FAQ */
+  .faq-container { max-width: 820px; margin: 0 auto; }
+  .faq-list { display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .faq-item:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hover);
+  }
+  .faq-item[open] { background: var(--color-bg); }
+  .faq-item summary {
+    padding: 18px 22px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: "−"; color: var(--color-accent); }
+  .faq-body {
+    padding: 0 22px 18px;
+    border-top: 2px dashed #000;
+    padding-top: 16px;
+  }
+  .faq-body p { font-size: 0.95rem; line-height: 1.65; font-weight: 500; }
+
+  /* CTA */
+  .cta-section .container { max-width: 860px; }
+  .cta-block {
+    background: #000;
+    color: var(--color-bg);
+    border: 4px solid #000;
+    padding: 56px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    transform: rotate(-1deg);
+    transition: transform 0.3s;
+  }
+  .cta-block:hover { transform: rotate(0deg); }
+  .cta-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--color-bg);
+  }
+  .cta-title .accent { color: var(--color-accent); }
+  .cta-title .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 6px;
+    text-underline-offset: 6px;
+  }
+  .cta-block p {
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    font-weight: 500;
+    color: var(--color-bg);
+  }
+  .cta-block .btn-gumroad {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 6px 6px 0 var(--color-bg);
+  }
+  .cta-block .btn-gumroad:hover {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 9px 9px 0 var(--color-bg);
+  }
+
+  @media (max-width: 900px) {
+    .product-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .product-hero-visual { max-width: 420px; margin: 0 auto; width: 100%; order: -1; }
+    .guides-grid { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .guides-stats { grid-template-columns: repeat(2, 1fr); }
+    .cta-block { padding: 40px 24px; }
+    .product-hero { padding-top: calc(var(--nav-height) + 32px); padding-bottom: 48px; }
+    .cover-frame { padding: 10px; transform: none; }
+    .cover-frame:hover { transform: none; }
+    .hero-actions { gap: 10px; }
+    .hero-actions .btn { flex: 1 1 auto; min-width: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .product-hero-title { font-size: clamp(1.7rem, 8vw, 2.4rem); margin: 14px 0; }
+    .product-hero-desc { font-size: 1rem; margin-bottom: 20px; }
+    .feature-card { grid-template-columns: 44px 1fr; gap: 14px; padding: 18px; }
+    .feature-icon-block { width: 42px; height: 42px; }
+    .guide-header { padding: 16px 18px; flex-wrap: wrap; }
+    .guide-header h3 { font-size: 1.1rem; }
+    .guide-chapters { padding: 16px 18px; }
+    .guide-chapters li { font-size: 0.82rem; }
+    .cta-block { padding: 36px 20px; transform: none; }
+    .cta-block:hover { transform: none; }
+    .faq-item summary { padding: 16px 18px; font-size: 0.92rem; }
+    .faq-body { padding: 0 18px 16px; padding-top: 14px; }
+  }
+</style>

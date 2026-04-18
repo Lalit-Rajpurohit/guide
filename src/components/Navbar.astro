@@ -1,0 +1,243 @@
+---
+const BASE = import.meta.env.BASE_URL;
+---
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href={BASE} class="nav-logo" aria-label="Home">
+      <span class="logo-block">LR</span>
+      <span class="nav-brand">LALIT RAJPUROHIT</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href={`${BASE}#products`} data-section="products">Guides</a></li>
+      <li><a href={`${BASE}#projects`} data-section="projects">Work</a></li>
+      <li><a href={`${BASE}#about`} data-section="about">Bio</a></li>
+      <li><a href={`${BASE}#contact`} data-section="contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://lalitrajpurohit.gumroad.com" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Shop ↗
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" id="nav-toggle" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background: var(--color-bg);
+    border-bottom: var(--border-thick) solid #000;
+    z-index: 1000;
+  }
+
+  .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 20px;
+  }
+
+  .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #000;
+  }
+
+  .logo-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #000;
+    color: var(--color-bg);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: -0.04em;
+    border: 3px solid #000;
+    transform: rotate(-3deg);
+    transition: transform 0.2s;
+  }
+
+  .nav-logo:hover .logo-block {
+    transform: rotate(3deg);
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2px;
+    margin-left: auto;
+    margin-right: 16px;
+  }
+
+  .nav-links a {
+    display: inline-block;
+    padding: 8px 14px;
+    color: #000;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 2px solid transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .nav-links a:hover {
+    background: #000;
+    color: var(--color-bg);
+    border-color: #000;
+  }
+
+  .nav-links a.is-active {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    border-color: #000;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .nav-cta:hover {
+    color: var(--color-text-inverse);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: #fff;
+    border: 3px solid #000;
+    cursor: pointer;
+    padding: 8px;
+    width: 42px;
+    height: 42px;
+    box-shadow: 3px 3px 0 #000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 18px;
+    height: 2.5px;
+    background: #000;
+  }
+
+  @media (max-width: 900px) {
+    .nav-brand { display: none; }
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: var(--color-bg);
+      border-bottom: var(--border-thick) solid #000;
+      flex-direction: column;
+      padding: 0;
+      gap: 0;
+      margin: 0;
+      transform: translateY(-110%);
+      transition: transform 0.2s, visibility 0s linear 0.2s;
+      z-index: 999;
+      visibility: hidden;
+    }
+
+    .nav-links.open {
+      transform: translateY(0);
+      transition: transform 0.2s, visibility 0s linear 0s;
+      visibility: visible;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 16px 24px;
+      border-bottom: 2px solid #000;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      font-size: 0.92rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var toggle = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    toggle && toggle.addEventListener('click', function () {
+      links && links.classList.toggle('open');
+    });
+    links && links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { links.classList.remove('open'); });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var sections = document.querySelectorAll('section[id]');
+      var linkMap = {};
+      links && links.querySelectorAll('a[href*="#"]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        var hash = href.substring(href.indexOf('#') + 1);
+        if (hash) linkMap[hash] = a;
+      });
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var link = linkMap[entry.target.id];
+          if (!link) return;
+          Object.keys(linkMap).forEach(function (k) { linkMap[k].classList.remove('is-active'); });
+          link.classList.add('is-active');
+        });
+      }, { threshold: 0.3, rootMargin: '-80px 0px -45% 0px' });
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+  })();
+</script>

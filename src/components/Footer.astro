@@ -1,0 +1,222 @@
+---
+const year = new Date().getFullYear();
+const BASE = import.meta.env.BASE_URL;
+---
+
+<footer class="footer">
+  <div class="container">
+    <!-- Closing statement -->
+    <div class="footer-closer">
+      <span class="tag">→ END</span>
+      <h2 class="footer-tagline">
+        THANKS FOR <span class="accent underline">READING.</span>
+      </h2>
+      <div class="footer-actions">
+        <a href="mailto:rajpurohitlalit181@gmail.com" class="btn btn-primary">EMAIL ME →</a>
+        <a href="https://lalitrajpurohit.gumroad.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">SHOP ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <span class="logo-block">LR</span>
+        <p class="footer-name">Lalit Rajpurohit</p>
+        <p class="footer-role">Cloud &amp; DevOps engineer.<br/>Guide author.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Index</h4>
+        <a href={`${BASE}#products`}>Guides</a>
+        <a href={`${BASE}#projects`}>Projects</a>
+        <a href={`${BASE}#about`}>Bio</a>
+        <a href={`${BASE}#contact`}>Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>External</h4>
+        <a href="https://github.com/Lalit-Rajpurohit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/lalit-rajpurohit" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://lalitrajpurohit.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad ↗</a>
+      </div>
+      <div class="footer-col">
+        <h4>Colophon</h4>
+        <p>Typeset in Archivo Black.</p>
+        <p>Built with Astro.</p>
+        <p>No tracking. No cookies.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {year} LALIT RAJPUROHIT · ALL RIGHTS RESERVED</p>
+      <p class="footer-version">v2.0 / BRUTAL EDITION</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #000;
+    color: var(--color-bg);
+    padding: 80px 0 24px;
+    border-top: var(--border-thick) solid #000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-closer {
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 2px solid var(--color-bg);
+  }
+
+  .footer-closer .tag {
+    background: var(--color-bg);
+    color: #000;
+    border-color: var(--color-bg);
+    margin-bottom: 28px;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    color: var(--color-bg);
+  }
+
+  .footer-tagline .accent { color: var(--color-accent); }
+
+  .footer-tagline .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 8px;
+    text-underline-offset: 6px;
+  }
+
+  .footer-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .footer-actions .btn {
+    box-shadow: 6px 6px 0 var(--color-bg);
+  }
+  .footer-actions .btn:hover {
+    box-shadow: 9px 9px 0 var(--color-bg);
+  }
+  .footer-actions .btn-secondary {
+    background: var(--color-bg);
+    color: #000;
+  }
+  .footer-actions .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 2px solid var(--color-bg);
+    margin-bottom: 20px;
+  }
+
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-brand-col .logo-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: var(--color-bg);
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: -0.04em;
+    border: 3px solid var(--color-bg);
+    margin-bottom: 8px;
+    transform: rotate(-3deg);
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-role {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(254, 242, 80, 0.7);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--color-accent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .footer-col a {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-bg);
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .footer-col p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: rgba(254, 242, 80, 0.65);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: rgba(254, 242, 80, 0.6);
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+  }
+</style>

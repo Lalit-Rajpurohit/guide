@@ -1,0 +1,25 @@
+# Lalit Rajpurohit — Cloud & DevOps Engineer
+
+> Personal website and product showcase for Lalit Rajpurohit, a Cloud & DevOps Engineer specializing in AWS, Azure, Docker, Kubernetes, and Terraform.
+
+## Products
+
+- [AWS SAA-C03 Study Guide](https://lalitrajpurohit.gumroad.com/l/saa-c03-guide): Complete study bundle for AWS Solutions Architect Associate exam — 12-chapter e-book, 400 practice questions, 5 Terraform labs, cheat sheet. $10.
+- [Docker & Kubernetes Study Guide](https://lalitrajpurohit.gumroad.com/l/docker-kubernetes-guide): Two comprehensive PDFs (Docker + Kubernetes), 74 diagrams, 10 hands-on labs, 100 practice questions, cheat sheets, interview tips. $10.
+- [How to Use Claude — The Complete Guide](https://lalitrajpurohit.gumroad.com/l/how-to-use-claude): Two PDFs (Claude Fundamentals + Claude Code Power-User), 70+ diagrams, 50-prompt pack, 2-page cheat sheet, 25 hands-on labs, 100 practice questions, runnable code samples (hooks, slash commands, subagents, MCP server). Free (pay-what-you-want).
+
+## About the Author
+
+Lalit Rajpurohit is an AWS Certified Solutions Architect (SAA-C03) and Microsoft Certified Azure Administrator (AZ-104). He works as a Cloud & DevOps Engineer building CI/CD pipelines, automating infrastructure, and deploying containerized applications to production.
+
+## Links
+
+- Website: https://lalitrajpurohit.github.io
+- Gumroad: https://lalitrajpurohit.gumroad.com
+- GitHub: https://github.com/Lalit-Rajpurohit
+- LinkedIn: https://www.linkedin.com/in/lalit-rajpurohit
+- Email: rajpurohitlalit181@gmail.com
+
+## Detailed product info
+
+See /llms-full.txt for complete product descriptions.

@@ -1,0 +1,70 @@
+# Lalit Rajpurohit — Full Product Catalog
+
+## Product 1: AWS SAA-C03 Hands-On Study Guide
+
+Title: From Zero to AWS Certified — The SAA-C03 Hands-On Study Guide
+URL: https://lalitrajpurohit.gumroad.com/l/saa-c03-guide
+Price: $10 (Complete Bundle — single variant with e-book, labs, cheat sheet, and practice questions)
+
+Contents:
+- 12-chapter e-book (120+ pages) covering all 4 SAA-C03 exam domains
+- Real AWS architecture diagrams throughout
+- 5 hands-on Terraform labs: IAM setup, 3-tier architecture (VPC + ALB + ASG + RDS), S3 + CloudFront, daily cost monitor (Lambda + Cost Explorer + SNS), serverless contact form (API Gateway + Lambda + DynamoDB + SES)
+- 400 original practice questions organized by exam domains with answers and explanations
+- 2-page printable cheat sheet with decision trees, keyword mapping, and exam traps
+- Exam day checklist and post-exam career guide
+
+Target audience: Beginners to intermediate learners preparing for the AWS Solutions Architect Associate certification. Developers moving to cloud/DevOps roles. Career switchers entering the cloud industry.
+
+Tags: AWS, Solutions Architect, SAA-C03, Terraform, Cloud Certification, DevOps, Study Guide
+
+
+## Product 2: Docker & Kubernetes Complete Study Guide
+
+Title: The Docker & Kubernetes Complete Study Guide — From Zero to Production
+URL: https://lalitrajpurohit.gumroad.com/l/docker-kubernetes-guide
+Price: $10 (Complete Bundle — single variant with both Docker and Kubernetes guides, diagrams, labs, questions, and cheat sheets)
+
+Contents:
+- Docker Complete Guide PDF (80-100 pages, 12 chapters): containers vs VMs, Docker architecture, images/Dockerfile, networking (bridge/overlay/host), volumes, Docker Compose (full 3-tier app), multi-stage builds, security hardening, CI/CD (GitHub Actions + GitLab CI), troubleshooting, interview tips (top 20 Q&A), 50 practice questions, printable cheat sheet, 5 hands-on labs
+- Kubernetes Complete Guide PDF (100-120 pages, 15 chapters): K8s architecture, Pods (sidecar/ambassador/adapter), Deployments/StatefulSets/DaemonSets, Services (ClusterIP/NodePort/LoadBalancer), Ingress, ConfigMaps/Secrets, PV/PVC/StorageClass, RBAC, Helm, monitoring (Prometheus/Grafana), security (Pod Security Standards, OPA/Gatekeeper), production best practices (GitOps, QoS, multi-AZ), interview tips (top 25 Q&A), 50 practice questions, printable cheat sheet, 5 hands-on labs
+- 74 professional TikZ architecture diagrams total (31 Docker + 43 Kubernetes)
+- 10 copy-paste hands-on labs with all Dockerfiles, YAML manifests, and kubectl configs
+- Code samples package: 17 folders, 35 files of ready-to-use Dockerfiles, compose files, Kubernetes manifests
+
+Target audience: All levels — beginners learning containers from scratch through intermediate developers filling gaps in networking, security, or production patterns. Developers preparing for DevOps or platform engineering interviews.
+
+Tags: Docker, Kubernetes, K8s, Containers, DevOps, Study Guide, Interview Prep, Practice Questions
+
+
+## Product 3: How to Use Claude — The Complete Guide
+
+Title: How to Use Claude — The Complete Guide
+URL: https://lalitrajpurohit.gumroad.com/l/how-to-use-claude
+Price: Free (pay-what-you-want on Gumroad, $0 minimum, tips welcome)
+
+Contents:
+- Claude Fundamentals PDF (100+ pages, 15 chapters + 3 appendices): the model family (Opus / Sonnet / Haiku), interfaces (claude.ai, Desktop, Mobile, API, Claude Code), anatomy of a conversation (messages, tokens, context window), Prompting 101 (the six properties of a good prompt), advanced prompting (XML tags, chain-of-thought, extended thinking, prefill, tool-use schemas for structured output), working with less tokens (prompt caching for 90% off, Batch API for 50% off, model swaps, summarization), Artifacts + Projects + Files, Claude for writing / analysis / coding / learning, verifying output (catching hallucinations), testing prompts (evals, A/B, regression), cost optimization, safety / limits / refusals
+- Claude Code Power-User PDF (120+ pages, 15 chapters + 3 appendices): installing Claude Code, the REPL, built-in tools (Read, Edit, Write, Bash, Grep, Glob, WebFetch), tasks & plans & subagents, slash commands, hooks (lifecycle, matchers, real recipes), MCP (Model Context Protocol), the Agent SDK, skills, context and memory (CLAUDE.md hierarchy, compaction), permissions and settings.json, IDE integrations (VS Code, JetBrains), real-world workflows, testing and debugging your setup, composing hooks + subagents + MCP + slash commands + skills
+- Claude Prompt Pack PDF (50 battle-tested prompts across writing, coding, analysis, learning, Claude Code, token discipline)
+- Claude Cheat Sheet PDF (combined 2-page landscape quick reference)
+- Code Samples folder (ZIP): API demos with prompt caching, tool use, extended thinking, Batch; annotated settings.json; CLAUDE.md template; 4 drop-in hooks; 4 custom slash commands; 3 custom subagents; an example skill; a minimal MCP server
+- 200+ pages total
+- 70+ architecture and flow diagrams (TikZ, not screenshots)
+- 25 hands-on labs + 100 practice questions with answers
+
+Target audience: Claude.ai users who want to stop fumbling prompts and start getting real leverage; engineers adopting Claude Code and wanting to go beyond the defaults; product / ops / IC folks writing against the Anthropic API; anyone paying for tokens who wants their bill to go down.
+
+Tags: Claude, Claude Code, Anthropic, AI, Prompt Engineering, LLM, Developer Tools, Agents, MCP, Productivity
+
+
+## About the Author
+
+Name: Lalit Rajpurohit
+Role: Cloud & DevOps Engineer
+Certifications: AWS Certified Solutions Architect Associate (SAA-C03), Microsoft Certified Azure Administrator (AZ-104)
+Expertise: AWS, Azure, Docker, Kubernetes, Terraform, CI/CD, Spring Boot, AI/LLM integration
+Education: BBA Computer Applications (CGPA 9.0), CloudThat CTJGP Cloud & DevOps Training
+GitHub: https://github.com/Lalit-Rajpurohit
+LinkedIn: https://www.linkedin.com/in/lalit-rajpurohit
+Email: rajpurohitlalit181@gmail.com

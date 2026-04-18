@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lalitrajpurohit.github.io/sitemap-index.xml

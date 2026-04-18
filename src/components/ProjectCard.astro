@@ -1,0 +1,102 @@
+---
+interface Props {
+  title: string;
+  desc: string;
+  tech: string[];
+  github: string;
+  index?: number;
+}
+const { title, desc, tech, github, index } = Astro.props;
+const num = typeof index === 'number' ? String(index + 1).padStart(2, '0') : null;
+const bgMap = ['', 'card-green', 'card-pink', 'card-blue', '', 'card-green', 'card-pink', 'card-blue'];
+const bgClass = typeof index === 'number' ? bgMap[index % bgMap.length] : '';
+---
+
+<a href={github} target="_blank" rel="noopener noreferrer" class={`project-card ${bgClass}`} aria-label={`${title} on GitHub`}>
+  <div class="project-head">
+    {num && <span class="project-num">№ {num}</span>}
+    <span class="project-arrow">↗</span>
+  </div>
+  <h3 class="project-title">{title}</h3>
+  <p class="project-desc">{desc}</p>
+  <div class="project-tech">
+    {tech.slice(0, 4).map(t => <span class="chip">{t}</span>)}
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    color: #000;
+    min-height: 220px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .project-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-hover);
+    color: #000;
+  }
+
+  .project-card.card-green { background: var(--accent-green); }
+  .project-card.card-pink { background: var(--accent-pink); }
+  .project-card.card-blue { background: var(--accent-blue); }
+
+  .project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #000;
+  }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .project-arrow {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+  }
+
+  .project-card:hover .project-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.2rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    flex: 1;
+    font-weight: 500;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 2px solid #000;
+  }
+</style>

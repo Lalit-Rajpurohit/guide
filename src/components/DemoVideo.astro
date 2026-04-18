@@ -1,0 +1,315 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+  duration?: string;
+}
+
+const {
+  src,
+  poster,
+  title,
+  eyebrow = 'LIVE DEMO',
+  subtitle = 'A real walkthrough of the guide — flip through chapters, diagrams, and practice questions.',
+  duration = 'WATCH THE WALKTHROUGH'
+} = Astro.props;
+---
+
+<section class="demo-section reveal" id="demo">
+  <div class="container">
+    <div class="demo-header">
+      <span class="tag">▶ {eyebrow}</span>
+      <h2 class="demo-title">{title}</h2>
+      <p class="demo-sub">{subtitle}</p>
+    </div>
+
+    <div class="demo-stage">
+      <span class="corner-sticker sticker-tl">★ FREE PREVIEW</span>
+      <span class="corner-sticker sticker-br">NO SIGN-UP</span>
+
+      <div class="demo-frame" data-demo-frame>
+        <div class="demo-tape" aria-hidden="true">
+          <span>★ PREVIEW</span><span>★ PREVIEW</span><span>★ PREVIEW</span><span>★ PREVIEW</span><span>★ PREVIEW</span>
+        </div>
+
+        <div class="demo-player">
+          <video
+            class="demo-video"
+            src={src}
+            poster={poster}
+            preload="none"
+            playsinline
+            data-demo-video
+          >
+            Your browser doesn't support embedded video.
+            <a href={src}>Download the demo</a>.
+          </video>
+
+          <button type="button" class="demo-play-btn" data-demo-play aria-label="Play demo video">
+            <span class="play-ring">
+              <span class="play-triangle" aria-hidden="true"></span>
+            </span>
+            <span class="play-label">{duration}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="demo-caption-bar">
+        <span class="cap-dot"></span>
+        <span class="cap-text">REAL SCREEN RECORDING — ACTUAL PAGES FROM THE GUIDE</span>
+        <span class="cap-dot"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-demo-frame]').forEach(function (frame) {
+      var btn = frame.querySelector('[data-demo-play]');
+      var vid = frame.querySelector('[data-demo-video]');
+      if (!btn || !vid) return;
+
+      btn.addEventListener('click', function () {
+        frame.classList.add('is-playing');
+        vid.setAttribute('controls', '');
+        vid.play();
+      });
+
+      vid.addEventListener('pause', function () {
+        if (vid.currentTime > 0 && !vid.ended) return;
+        frame.classList.remove('is-playing');
+      });
+
+      vid.addEventListener('ended', function () {
+        frame.classList.remove('is-playing');
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .demo-section {
+    padding: 72px 0 96px;
+    background: var(--color-bg);
+    border-bottom: var(--border-thick) solid #000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .demo-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 44px;
+  }
+
+  .demo-header .tag {
+    margin-bottom: 18px;
+    display: inline-block;
+  }
+
+  .demo-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .demo-sub {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  /* Stage — holds frame + corner stickers */
+  .demo-stage {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .corner-sticker {
+    position: absolute;
+    z-index: 3;
+    padding: 8px 14px;
+    background: #000;
+    color: var(--color-bg);
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .sticker-tl {
+    top: -18px;
+    left: -8px;
+    background: var(--color-accent);
+    color: #fff;
+    transform: rotate(-5deg);
+  }
+
+  .sticker-br {
+    bottom: -14px;
+    right: -6px;
+    background: var(--accent-green);
+    color: #000;
+    transform: rotate(4deg);
+  }
+
+  /* Frame */
+  .demo-frame {
+    position: relative;
+    background: #000;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+  }
+
+  .demo-tape {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 18px;
+    background: var(--color-accent);
+    color: #fff;
+    border-bottom: 3px solid #000;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* Player */
+  .demo-player {
+    position: relative;
+    background: #000;
+    aspect-ratio: 16 / 9;
+  }
+
+  .demo-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    outline: none;
+    object-fit: cover;
+  }
+
+  /* Play button overlay */
+  .demo-play-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(0, 0, 0, 0.42);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .demo-play-btn:hover {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .is-playing .demo-play-btn {
+    display: none;
+  }
+
+  .play-ring {
+    width: 110px;
+    height: 110px;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px #000, 8px 8px 0 #000;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .demo-play-btn:hover .play-ring {
+    transform: translate(-3px, -3px) scale(1.03);
+    box-shadow: 0 0 0 4px #000, 12px 12px 0 #000;
+  }
+
+  .play-triangle {
+    width: 0;
+    height: 0;
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+    border-left: 34px solid #fff;
+    margin-left: 10px;
+  }
+
+  .play-label {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    background: #000;
+    color: var(--color-bg);
+    border: 3px solid #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Caption bar under the video */
+  .demo-caption-bar {
+    margin-top: 18px;
+    padding: 10px 20px;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .cap-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--color-accent);
+    border: 2px solid #000;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 700px) {
+    .demo-section { padding: 56px 0 72px; }
+    .demo-tape span:nth-child(n+4) { display: none; }
+    .play-ring { width: 84px; height: 84px; border-width: 5px; }
+    .play-triangle { border-top-width: 16px; border-bottom-width: 16px; border-left-width: 26px; margin-left: 8px; }
+    .play-label { font-size: 0.82rem; padding: 6px 12px; }
+    .corner-sticker { font-size: 0.66rem; padding: 6px 10px; }
+    .sticker-tl { top: -14px; left: 4px; }
+    .sticker-br { bottom: -10px; right: 4px; }
+    .demo-caption-bar { font-size: 0.66rem; letter-spacing: 0.1em; }
+  }
+</style>
